@@ -1,0 +1,127 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="page-full">
+      <div class="home-header">
+        <div>
+          <p class="greeting">{{ greeting }}</p>
+          <h2>{{ userName }}</h2>
+        </div>
+        <button type="button" class="avatar-btn" (click)="goProfile()">
+          <span>{{ avatarLetter }}</span>
+        </button>
+      </div>
+
+      <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+        <ion-refresher-content></ion-refresher-content>
+      </ion-refresher>
+
+      <div class="screen-scroll" *ngIf="vm.loading">
+        <div class="ion-text-center ion-padding">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && !vm.primary">
+        <div class="empty-state">
+          <p>Registra tu moto para recibir alertas a 30, 15 y 5 días antes del vencimiento de SOAT, tecnomecánica y aceite.</p>
+          <button type="button" class="btn-primary" routerLink="/vehicle/new">Registrar vehículo</button>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && vm.primary">
+        <div class="moto-hero-card">
+          <div class="moto-hero-top">
+            <div>
+              <p class="moto-label">Mi moto</p>
+              <h3>{{ vm.primary.marca }} {{ vm.primary.modelo }}</h3>
+              <p class="moto-plate">
+                {{ vm.primary.placa }}<span *ngIf="vm.primary.anio"> · {{ vm.primary.anio }}</span>
+              </p>
+            </div>
+            <div class="moto-icon-wrap">
+              <svg width="64" height="40" viewBox="0 0 80 50" fill="none" aria-hidden="true">
+                <path
+                  d="M16 38c0-7 4.5-12 10-12h2l5-8h12l2 5h5c4 0 6 3 6 6v3h-2v3H16v3z"
+                  fill="white"
+                  opacity="0.9"
+                />
+                <circle cx="22" cy="40" r="7" fill="white" stroke="#FF4D00" stroke-width="2.5" />
+                <circle cx="58" cy="40" r="7" fill="white" stroke="#FF4D00" stroke-width="2.5" />
+                <circle cx="22" cy="40" r="3" fill="#FF4D00" />
+                <circle cx="58" cy="40" r="3" fill="#FF4D00" />
+              </svg>
+            </div>
+          </div>
+          <div class="overall-status">
+            <span
+              class="status-dot"
+              [class.yellow]="vm.overall.dotClass === 'yellow'"
+              [class.red]="vm.overall.dotClass === 'red'"
+            ></span>
+            <span>{{ vm.overall.text }}</span>
+          </div>
+        </div>
+
+        <h3 class="section-label">Estado de documentos</h3>
+        <div class="alerts-grid">
+          <button
+            type="button"
+            class="alert-card"
+            *ngFor="let alert of vm.primaryAlerts"
+            (click)="openDetail(vm.primary!, alert.tipo)"
+          >
+            <div class="alert-card-icon" [ngClass]="alert.iconClass">
+              <svg *ngIf="alert.tipo === 'soat'" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg *ngIf="alert.tipo === 'tecnomecanica'" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" />
+                <path d="M8 2v4M16 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <svg *ngIf="alert.tipo === 'aceite'" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2L3 7v6c0 5 4 9.27 9 10 5-0.73 9-5 9-10V7L12 2z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="alert-card-info">
+              <p class="alert-card-title">{{ alert.etiqueta }}</p>
+              <p class="alert-card-sub">{{ alert.statusLabel }}</p>
+            </div>
+            <span class="alert-card-badge" [ngClass]="alert.badgeClass">{{ alert.badgeLabel }}</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <h3 class="section-label">Próximos vencimientos</h3>
+        <div class="timeline-list">
+          <div class="timeline-item" *ngFor="let item of vm.timeline">
+            <div class="timeline-dot" [style.background]="item.timelineColor"></div>
+            <div class="timeline-item-info">
+              <div class="timeline-item-title">{{ item.etiqueta }}</div>
+              <div class="timeline-item-date">{{ formatDate(item.fechaVencimiento) }}</div>
+            </div>
+            <div class="timeline-item-days" [style.color]="item.timelineColor">
+              {{ item.diasRestantes < 0 ? 'Vencido' : item.diasRestantes + 'd' }}
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-outline ion-margin-top" routerLink="/vehicle/new" *ngIf="vm.vehicles.length > 0">
+          + Agregar otro vehículo
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

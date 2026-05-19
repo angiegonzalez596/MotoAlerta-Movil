@@ -1,0 +1,8 @@
+{
+  "name": "MotoAlerta",
+  "short_name": "MotoAlerta",
+  "theme_color": "#1a3a5c",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}

@@ -1,0 +1,10 @@
+node_modules/
+www/
+dist/
+.angular/
+_docx_extract/
+_docx.zip
+*.log
+.DS_Store
+.idea/
+.vscode/

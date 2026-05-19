@@ -1,0 +1,28 @@
+<ion-content class="ma-content login-screen" [fullscreen]="true">
+  <div class="login-bg">
+    <div class="login-blob blob1"></div>
+    <div class="login-blob blob2"></div>
+  </div>
+  <div class="login-content">
+    <div class="login-logo">
+      <app-moto-logo [size]="48"></app-moto-logo>
+      <h1>MotoAlerta</h1>
+    </div>
+    <h2 class="login-headline">Controla el estado<br />de tu motocicleta</h2>
+    <div class="login-form">
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input type="email" [(ngModel)]="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="button" class="btn-primary" (click)="login()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Ingresar</span>
+      </button>
+      <button type="button" class="btn-ghost" routerLink="/register">Crear cuenta nueva</button>
+    </div>
+  </div>
+</ion-content>

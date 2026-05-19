@@ -1,0 +1,57 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <div class="page-full">
+    <div class="topbar">
+      <button type="button" class="icon-btn" (click)="goBack()" aria-label="Volver">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <span>{{ alert?.etiqueta || 'Detalle' }}</span>
+      <div style="width: 40px"></div>
+    </div>
+
+    <div class="screen-scroll" *ngIf="loading">
+      <div class="ion-text-center ion-padding">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    </div>
+
+    <div class="screen-scroll" *ngIf="!loading && vehicle && alert">
+      <div class="detail-hero" [ngClass]="heroClass">
+        <div class="detail-hero-icon">
+          <svg *ngIf="tipo === 'soat'" width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg *ngIf="tipo === 'tecnomecanica'" width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke="white" stroke-width="2" />
+            <path d="M8 2v4M16 2v4M3 10h18" stroke="white" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg *ngIf="tipo === 'aceite'" width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 7v6c0 5 4 9.27 9 10 5-0.73 9-5 9-10V7L12 2z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2>{{ title }}</h2>
+        <p>{{ subtitle }}</p>
+        <div class="detail-countdown">{{ countdown() }}</div>
+        <p class="detail-label">Vence el {{ formatDate(alert.fechaVencimiento) }}</p>
+      </div>
+
+      <div class="info-cards-list">
+        <div class="info-row"><span>Placa</span><strong>{{ vehicle.placa }}</strong></div>
+        <div class="info-row"><span>Vehículo</span><strong>{{ vehicle.marca }} {{ vehicle.modelo }}</strong></div>
+        <div class="info-row"><span>Estado</span><strong class="status-text" [class]="estadoClass()">{{ estadoText() }}</strong></div>
+        <div class="info-row"><span>Fecha de vencimiento</span><strong>{{ formatDate(alert.fechaVencimiento) }}</strong></div>
+      </div>
+
+      <div class="tip-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+          <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <p>{{ tip }}</p>
+      </div>
+
+      <button type="button" class="btn-primary" [routerLink]="['/vehicle', vehicle.id]">Actualizar fecha</button>
+    </div>
+  </div>
+</ion-content>

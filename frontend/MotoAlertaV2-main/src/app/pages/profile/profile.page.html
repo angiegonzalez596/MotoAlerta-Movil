@@ -1,0 +1,26 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <div class="page-full">
+    <div class="topbar-solid">
+      <span>Mi Perfil</span>
+      <div style="width: 40px"></div>
+    </div>
+
+    <div class="screen-scroll">
+      <div class="profile-hero">
+        <div class="profile-avatar">{{ avatarLetter }}</div>
+        <h2>{{ name }}</h2>
+        <p>{{ email }}</p>
+      </div>
+
+      <div class="info-cards-list">
+        <div class="info-row"><span>Nombre</span><strong>{{ name }}</strong></div>
+        <div class="info-row"><span>Correo</span><strong>{{ email }}</strong></div>
+      </div>
+
+      <div class="profile-actions">
+        <button type="button" class="btn-outline" routerLink="/tabs/moto">Ver datos de mi moto</button>
+        <button type="button" class="btn-danger" (click)="logout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,46 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <div class="page-full">
+    <div class="topbar">
+      <button type="button" class="icon-btn" routerLink="/login" aria-label="Volver">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <span>Nueva cuenta</span>
+      <div style="width: 40px"></div>
+    </div>
+
+    <div class="screen-scroll" style="padding-bottom: 40px">
+      <div class="section-header">
+        <h2>Crea tu cuenta</h2>
+        <p>Accede a alertas preventivas para tu moto</p>
+      </div>
+
+      <div class="card-form">
+        <h3 class="form-section-title">Datos de acceso</h3>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" [(ngModel)]="email" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input type="password" [(ngModel)]="password" placeholder="Mínimo 6 caracteres" />
+        </div>
+        <div class="field">
+          <label>Confirmar contraseña</label>
+          <input type="password" [(ngModel)]="confirmPassword" placeholder="Repite la contraseña" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" (click)="register()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Crear mi cuenta</span>
+      </button>
+
+      <p class="ion-text-center ion-margin-top" style="color: var(--muted); font-size: 14px">
+        ¿Ya tienes cuenta?
+        <a routerLink="/login" style="color: var(--accent)"> Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,34 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="page-full">
+      <div class="topbar-solid">
+        <span>Alertas</span>
+        <div style="width: 40px"></div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="vm.loading">
+        <div class="ion-text-center ion-padding">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && vm.items.length === 0">
+        <div class="empty-state">
+          <p>No hay alertas. Registra tu vehículo y las fechas de vencimiento.</p>
+          <button type="button" class="btn-primary" routerLink="/vehicle/new">Registrar vehículo</button>
+        </div>
+      </div>
+
+      <div class="alertas-list" *ngIf="!vm.loading && vm.items.length > 0">
+        <div class="alerta-item" *ngFor="let item of vm.items">
+          <div class="alerta-item-dot" [style.background]="item.dotBg">{{ item.emoji }}</div>
+          <div class="alerta-item-info">
+            <div class="alerta-item-title">{{ item.alert.etiqueta }} · {{ item.vehicle.placa }}</div>
+            <div class="alerta-item-desc">{{ item.statusLabel }}</div>
+            <div class="alerta-item-time">Vencimiento: {{ item.formattedDate }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>
