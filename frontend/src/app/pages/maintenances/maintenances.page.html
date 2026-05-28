@@ -59,13 +59,13 @@
         <div class="card-form" *ngFor="let item of maintenances">
           <ng-container *ngIf="editingId !== item.id; else editMaintenanceTpl">
             <div class="info-row"><span>Tipo</span><strong>{{ maintenanceLabel(item.type) }}</strong></div>
-            <div class="info-row"><span>Fecha</span><strong>{{ item.date?.substring(0, 10) }}</strong></div>
+            <div class="info-row"><span>Fecha</span><strong>{{ item.date.substring(0, 10) }}</strong></div>
             <div class="info-row"><span>Kilometraje</span><strong>{{ item.mileageKm }} km</strong></div>
             <div class="info-row"><span>Descripción</span><strong>{{ item.description }}</strong></div>
 
             <div class="info-row" *ngIf="item.nextSuggestedDate">
               <span>Próxima fecha</span>
-              <strong>{{ item.nextSuggestedDate?.substring(0, 10) }}</strong>
+              <strong>{{ item.nextSuggestedDate.substring(0, 10) }}</strong>
             </div>
 
             <div class="info-row">

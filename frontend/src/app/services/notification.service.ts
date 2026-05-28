@@ -1,75 +1,100 @@
 import { Injectable } from '@angular/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { Capacitor } from '@capacitor/core';
-import { Vehicle } from '../models/vehicle';
-import { AlertService } from './alert.service';
+import { DocumentAlert } from '../models/vehicle';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NotificationService {
-  constructor(private alertService: AlertService) {}
+  private readonly notifiedKey = 'ma_notified_alerts';
 
-  async requestPermission(): Promise<boolean> {
-    if (!Capacitor.isNativePlatform()) {
-      return false;
-    }
+  async requestPermissions(): Promise<boolean> {
     const result = await LocalNotifications.requestPermissions();
     return result.display === 'granted';
   }
 
-  async scheduleVehicleAlerts(vehicle: Vehicle): Promise<void> {
-    if (!Capacitor.isNativePlatform()) {
-      return;
+  async notifyUrgentAlerts(alerts: DocumentAlert[]) {
+    const granted = await this.requestPermissions();
+    if (!granted) return;
+
+    const notified = this.getNotified();
+
+    const urgentAlerts = alerts.filter(
+      (alert) => alert.nivel !== 'ok'
+    );
+
+    for (const [index, alert] of urgentAlerts.entries()) {
+      const key = `${alert.etiqueta}-${alert.fechaVencimiento}-${alert.diasRestantes}`;
+
+      if (notified.includes(key)) continue;
+
+      await LocalNotifications.schedule({
+        notifications: [
+          {
+            id: Date.now() + index,
+            title: `MotoAlerta: ${alert.etiqueta}`,
+            body: alert.mensaje,
+            schedule: {
+              at: new Date(Date.now() + 1000 + index * 500)
+            }
+          }
+        ]
+      });
+
+      notified.push(key);
     }
 
-    const alerts = this.alertService.getAlertsForVehicle(vehicle);
-    const notifications: {
-      id: number;
-      title: string;
-      body: string;
-      schedule: { at: Date };
-    }[] = [];
 
-    let idBase = this.hashString(vehicle.id ?? vehicle.placa) * 100;
-
-    for (const alert of alerts) {
-      const offsets = this.alertService.getNotificationOffsets(
-        alert.diasRestantes
-      );
-      const vencimiento = new Date(alert.fechaVencimiento);
-
-      for (const daysBefore of offsets) {
-        const at = new Date(vencimiento);
-        at.setDate(at.getDate() - daysBefore);
-        at.setHours(9, 0, 0, 0);
-
-        if (at <= new Date()) {
-          continue;
-        }
-
-        notifications.push({
-          id: idBase++,
-          title: 'MotoAlerta',
-          body: `${vehicle.placa}: ${alert.etiqueta} vence en ${daysBefore} día(s)`,
-          schedule: { at }
-        });
-      }
-    }
-
-    if (notifications.length === 0) {
-      return;
-    }
-
-    await LocalNotifications.schedule({ notifications });
+    localStorage.setItem(this.notifiedKey, JSON.stringify(notified));
   }
 
-  private hashString(value: string): number {
-    let hash = 0;
-    for (let i = 0; i < value.length; i++) {
-      hash = (hash << 5) - hash + value.charCodeAt(i);
-      hash |= 0;
+
+  private getNotified(): string[] {
+    const raw = localStorage.getItem(this.notifiedKey);
+    if (!raw) return [];
+
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return [];
     }
-    return Math.abs(hash % 10000);
+  }
+  async scheduleVehicleAlerts(vehicle: any): Promise<void> {
+    const alerts: DocumentAlert[] = [];
+
+    if (vehicle.soat) {
+      alerts.push({
+        tipo: 'soat',
+        etiqueta: 'SOAT',
+        fechaVencimiento: vehicle.soat,
+        diasRestantes: 0,
+        nivel: 'ok',
+        mensaje: 'Recordatorio SOAT'
+      });
+    }
+
+    if (vehicle.tecnomecanica) {
+      alerts.push({
+        tipo: 'tecnomecanica',
+        etiqueta: 'Tecnomecánica',
+        fechaVencimiento: vehicle.tecnomecanica,
+        diasRestantes: 0,
+        nivel: 'ok',
+        mensaje: 'Recordatorio Tecnomecánica'
+      });
+    }
+
+    if (vehicle.aceite) {
+      alerts.push({
+        tipo: 'aceite',
+        etiqueta: 'Cambio de aceite',
+        fechaVencimiento: vehicle.aceite,
+        diasRestantes: 0,
+        nivel: 'ok',
+        mensaje: 'Recordatorio cambio de aceite'
+      });
+    }
+
+    await this.notifyUrgentAlerts(alerts);
   }
 }
