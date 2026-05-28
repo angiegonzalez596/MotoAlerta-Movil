@@ -1,0 +1,137 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <div class="page-full">
+    <div class="topbar">
+      <button type="button" class="icon-btn" (click)="goBack()">←</button>
+      <span>Mantenimientos</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="screen-scroll">
+      <div class="card-form">
+        <h3 class="form-section-title">Agregar mantenimiento</h3>
+
+        <div class="field">
+          <label>Tipo</label>
+          <select [(ngModel)]="type">
+            <option *ngFor="let item of maintenanceTypes" [value]="item">
+              {{ maintenanceLabel(item) }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Fecha del mantenimiento</label>
+          <input type="date" [(ngModel)]="date" />
+        </div>
+
+        <div class="field">
+          <label>Kilometraje actual</label>
+          <input type="number" [(ngModel)]="mileageKm" />
+        </div>
+
+        <div class="field">
+          <label>Descripción</label>
+          <input type="text" [(ngModel)]="description" placeholder="Ej: Cambio de aceite y filtro" />
+        </div>
+
+        <div class="field">
+          <label>Próxima fecha sugerida</label>
+          <input type="date" [(ngModel)]="nextSuggestedDate" />
+        </div>
+
+        <div class="field">
+          <label>Próximo kilometraje sugerido</label>
+          <input type="number" [(ngModel)]="nextSuggestedMileageKm" />
+        </div>
+
+        <div class="field">
+          <label>Costo</label>
+          <input type="number" [(ngModel)]="costCop" />
+        </div>
+
+        <button type="button" class="btn-primary" (click)="saveMaintenance()" [disabled]="saving">
+          <ion-spinner *ngIf="saving"></ion-spinner>
+          <span *ngIf="!saving">Guardar mantenimiento</span>
+        </button>
+      </div>
+
+      <div class="info-cards-list">
+        <div class="card-form" *ngFor="let item of maintenances">
+          <ng-container *ngIf="editingId !== item.id; else editMaintenanceTpl">
+            <div class="info-row"><span>Tipo</span><strong>{{ maintenanceLabel(item.type) }}</strong></div>
+            <div class="info-row"><span>Fecha</span><strong>{{ item.date?.substring(0, 10) }}</strong></div>
+            <div class="info-row"><span>Kilometraje</span><strong>{{ item.mileageKm }} km</strong></div>
+            <div class="info-row"><span>Descripción</span><strong>{{ item.description }}</strong></div>
+
+            <div class="info-row" *ngIf="item.nextSuggestedDate">
+              <span>Próxima fecha</span>
+              <strong>{{ item.nextSuggestedDate?.substring(0, 10) }}</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Estado</span>
+              <strong>{{ maintenanceStatus(item) }}</strong>
+            </div>
+
+            <button type="button" class="btn-outline" (click)="startEdit(item)">
+              Editar mantenimiento
+            </button>
+
+            <button type="button" class="btn-danger" (click)="deleteMaintenance(item)">
+              Eliminar mantenimiento
+            </button>
+          </ng-container>
+
+          <ng-template #editMaintenanceTpl>
+            <div class="field">
+              <label>Tipo</label>
+              <select [(ngModel)]="editType">
+                <option *ngFor="let type of maintenanceTypes" [value]="type">
+                  {{ maintenanceLabel(type) }}
+                </option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" [(ngModel)]="editDate" />
+            </div>
+
+            <div class="field">
+              <label>Kilometraje</label>
+              <input type="number" [(ngModel)]="editMileageKm" />
+            </div>
+
+            <div class="field">
+              <label>Descripción</label>
+              <input type="text" [(ngModel)]="editDescription" />
+            </div>
+
+            <div class="field">
+              <label>Próxima fecha sugerida</label>
+              <input type="date" [(ngModel)]="editNextSuggestedDate" />
+            </div>
+
+            <div class="field">
+              <label>Próximo kilometraje sugerido</label>
+              <input type="number" [(ngModel)]="editNextSuggestedMileageKm" />
+            </div>
+
+            <div class="field">
+              <label>Costo</label>
+              <input type="number" [(ngModel)]="editCostCop" />
+            </div>
+
+            <button type="button" class="btn-primary" (click)="saveEdit(item)">
+              Guardar cambios
+            </button>
+
+            <button type="button" class="btn-outline" (click)="cancelEdit()">
+              Cancelar
+            </button>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

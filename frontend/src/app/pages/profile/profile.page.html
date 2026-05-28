@@ -1,0 +1,117 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <div class="page-full">
+
+    <div class="topbar-solid">
+      <span>Mi Perfil</span>
+      <div style="width: 40px"></div>
+    </div>
+
+    <div class="screen-scroll">
+
+      <div class="profile-hero">
+        <div class="profile-avatar">
+          {{ avatarLetter }}
+        </div>
+
+        <h2>{{ name || 'Motociclista' }}</h2>
+        <p>{{ email }}</p>
+      </div>
+
+      <div class="card-form" *ngIf="!editing">
+        <h3 class="form-section-title">Información personal</h3>
+
+        <div class="info-row">
+          <span>Nombre</span>
+          <strong>{{ name || 'Sin nombre' }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Correo</span>
+          <strong>{{ email }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Teléfono</span>
+          <strong>{{ phone || 'No registrado' }}</strong>
+        </div>
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="startEdit()"
+        >
+          Editar perfil
+        </button>
+      </div>
+
+      <div class="card-form" *ngIf="editing">
+        <h3 class="form-section-title">Editar perfil</h3>
+
+        <div class="field">
+          <label>Nombre completo</label>
+          <input
+            type="text"
+            [(ngModel)]="name"
+            placeholder="Tu nombre"
+          />
+        </div>
+
+        <div class="field">
+          <label>Correo</label>
+          <input
+            type="email"
+            [value]="email"
+            disabled
+          />
+        </div>
+
+        <div class="field">
+          <label>Teléfono</label>
+          <input
+            type="text"
+            [(ngModel)]="phone"
+            placeholder="3001234567"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="saveProfile()"
+          [disabled]="saving"
+        >
+          {{ saving ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-outline"
+          (click)="cancelEdit()"
+          [disabled]="saving"
+        >
+          Cancelar
+        </button>
+      </div>
+
+      <div class="profile-actions">
+        <button
+          type="button"
+          class="btn-outline"
+          routerLink="/tabs/moto"
+        >
+          Ver mis motos
+        </button>
+
+        <button
+          type="button"
+          class="btn-danger"
+          (click)="logout()"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

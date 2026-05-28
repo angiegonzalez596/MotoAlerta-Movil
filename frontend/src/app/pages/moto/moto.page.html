@@ -1,0 +1,49 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="page-full">
+      <div class="topbar-solid">
+        <span>Mi Moto</span>
+        <div style="width: 40px"></div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="vm.loading">
+        <div class="ion-text-center ion-padding">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && vm.vehicles.length === 0">
+        <div class="empty-state">
+          <p>Aún no has registrado una motocicleta.</p>
+          <button type="button" class="btn-primary" routerLink="/vehicle/new">
+            Registrar vehículo
+          </button>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && vm.vehicles.length > 0" style="padding-bottom: 120px">
+        <div class="section-header">
+          <h2>Mis motocicletas</h2>
+          <p>Selecciona una moto para ver documentos, mantenimientos y editar datos.</p>
+        </div>
+
+        <div class="card-form moto-list-card" *ngFor="let vehicle of vm.vehicles">
+          <div class="moto-photo-placeholder">
+            <p>{{ vehicle.marca }} {{ vehicle.modelo }}</p>
+          </div>
+
+          <div class="info-row"><span>Placa</span><strong>{{ vehicle.placa }}</strong></div>
+          <div class="info-row"><span>Año</span><strong>{{ vehicle.anio || '—' }}</strong></div>
+
+          <button type="button" class="btn-primary" (click)="openVehicle(vehicle)">
+            Ver información
+          </button>
+        </div>
+
+        <button type="button" class="btn-outline" routerLink="/vehicle/new">
+          + Agregar otro vehículo
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

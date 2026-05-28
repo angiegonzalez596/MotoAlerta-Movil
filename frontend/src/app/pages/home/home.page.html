@@ -1,0 +1,79 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="page-full">
+      <div class="home-header">
+        <div>
+          <p class="greeting">{{ greeting }}</p>
+          <h2>{{ userName }}</h2>
+        </div>
+        <button type="button" class="avatar-btn" (click)="goProfile()">
+          <span>{{ avatarLetter }}</span>
+        </button>
+      </div>
+
+      <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+        <ion-refresher-content></ion-refresher-content>
+      </ion-refresher>
+
+      <div class="screen-scroll" *ngIf="vm.loading">
+        <div class="ion-text-center ion-padding">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && vm.vehicles.length === 0">
+        <div class="empty-state">
+          <p>Registra tu moto para recibir alertas de documentos y mantenimientos.</p>
+          <button type="button" class="btn-primary" routerLink="/vehicle/new">
+            Registrar vehículo
+          </button>
+        </div>
+      </div>
+
+      <div class="screen-scroll" *ngIf="!vm.loading && vm.vehicles.length > 0" style="padding-bottom: 110px">
+        <div class="moto-hero-card">
+          <div class="moto-hero-top">
+            <div>
+              <p class="moto-label">Resumen general</p>
+              <h3>{{ vm.vehicles.length }} moto{{ vm.vehicles.length > 1 ? 's' : '' }} registrada{{ vm.vehicles.length > 1 ? 's' : '' }}</h3>
+              <p class="moto-plate">Alertas de documentos y mantenimientos</p>
+            </div>
+          </div>
+
+          <div class="overall-status">
+            <span
+              class="status-dot"
+              [class.yellow]="vm.overall.dotClass === 'yellow'"
+              [class.red]="vm.overall.dotClass === 'red'"
+            ></span>
+            <span>{{ vm.overall.text }}</span>
+          </div>
+        </div>
+
+        <h3 class="section-label">Alertas importantes</h3>
+
+        <div class="timeline-list" *ngIf="vm.timeline.length > 0">
+          <div class="timeline-item" *ngFor="let item of vm.timeline" (click)="openTimeline(item)">
+            <div class="timeline-dot" [style.background]="item.timelineColor"></div>
+
+            <div class="timeline-item-info">
+              <div class="timeline-item-title">{{ item.etiqueta }}</div>
+              <div class="timeline-item-date">{{ item.vehicle.placa }} ·{{ formatDate(item.fechaVencimiento) }}</div>
+            </div>
+            
+
+            <div class="timeline-item-days" [style.color]="item.timelineColor">
+              {{ item.diasRestantes < 0 ? 'Vencido' : item.diasRestantes + 'd' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="vm.timeline.length === 0">
+          <p>No hay alertas pendientes.</p>
+        </div>
+
+        
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

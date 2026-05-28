@@ -1,0 +1,154 @@
+<ion-content class="ma-content" [fullscreen]="true">
+  <div class="page-full">
+
+    <div class="topbar">
+      <button type="button" class="icon-btn" (click)="goBack()">
+        ←
+      </button>
+
+      <span>Documentos</span>
+
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="screen-scroll">
+
+      <!-- FORMULARIO AGREGAR -->
+
+      <div class="card-form">
+
+        <h3 class="form-section-title">
+          Agregar documento
+        </h3>
+
+        <div class="field">
+          <label>Tipo</label>
+
+          <select [(ngModel)]="selectedType">
+            <option *ngFor="let type of documentTypes" [value]="type">
+              {{ documentLabel(type) }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Fecha expedición</label>
+          <input type="date" [(ngModel)]="issueDate" />
+        </div>
+
+        <div class="field">
+          <label>Fecha vencimiento</label>
+          <input type="date" [(ngModel)]="expiryDate" />
+        </div>
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="saveDocument()"
+          [disabled]="saving"
+        >
+          <ion-spinner *ngIf="saving"></ion-spinner>
+
+          <span *ngIf="!saving">
+            Guardar documento
+          </span>
+        </button>
+
+      </div>
+
+      <!-- LISTADO -->
+
+      <div class="info-cards-list">
+
+        <div class="card-form" *ngFor="let doc of documents">
+
+          <ng-container *ngIf="editingId !== doc.id; else editDocumentTpl">
+
+            <div class="info-row">
+              <span>Documento</span>
+              <strong>{{ documentLabel(doc.type) }}</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Expedición</span>
+              <strong>{{ doc.issueDate?.substring(0, 10) }}</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Vencimiento</span>
+              <strong>{{ doc.expiryDate?.substring(0, 10) }}</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Estado</span>
+              <strong>{{ documentStatus(doc) }}</strong>
+            </div>
+
+            <button
+              type="button"
+              class="btn-outline"
+              (click)="startEdit(doc)"
+            >
+              Editar documento
+            </button>
+
+            <button
+              type="button"
+              class="btn-danger"
+              (click)="deleteDocument(doc)"
+            >
+              Eliminar documento
+            </button>
+
+          </ng-container>
+
+          <!-- TEMPLATE EDITAR -->
+
+          <ng-template #editDocumentTpl>
+
+            <div class="field">
+              <label>Tipo</label>
+
+              <select [(ngModel)]="editType">
+                <option *ngFor="let type of documentTypes" [value]="type">
+                  {{ documentLabel(type) }}
+                </option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Fecha expedición</label>
+              <input type="date" [(ngModel)]="editIssueDate" />
+            </div>
+
+            <div class="field">
+              <label>Fecha vencimiento</label>
+              <input type="date" [(ngModel)]="editExpiryDate" />
+            </div>
+
+            <button
+              type="button"
+              class="btn-primary"
+              (click)="saveEdit(doc)"
+            >
+              Guardar cambios
+            </button>
+
+            <button
+              type="button"
+              class="btn-outline"
+              (click)="cancelEdit()"
+            >
+              Cancelar
+            </button>
+
+          </ng-template>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>
